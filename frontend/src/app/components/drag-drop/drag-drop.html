@@ -1,0 +1,175 @@
+<div class="upload-container">
+
+  <!-- RECTO -->
+  <div class="dropzoneWrapper">
+    <div
+    class="dropzone"
+    (click)="rectoInput.click()"
+  >
+
+    <input
+      #rectoInput
+      type="file"
+      hidden
+      accept="image/*"
+      (change)="onRectoSelected($event)"
+    />
+
+    <div class="content">
+      <div class="icon">🪪</div>
+
+      <p class="title">
+        Upload RECTO
+      </p>
+
+      <p class="subtitle">
+        Front side of CIN
+      </p>
+    </div>
+
+  </div>
+
+  <!-- VERSO -->
+  <div
+    class="dropzone"
+    (click)="versoInput.click()"
+  >
+
+    <input
+      #versoInput
+      type="file"
+      hidden
+      accept="image/*"
+      (change)="onVersoSelected($event)"
+    />
+
+    <div class="content">
+      <div class="icon">🪪</div>
+
+      <p class="title">
+        Upload VERSO
+      </p>
+
+      <p class="subtitle">
+        Back side of CIN
+      </p>
+    </div>
+
+  </div>
+  </div>
+
+</div>
+
+<!-- PREVIEWS -->
+ 
+<div class="preview-container">
+
+    <div class="dropzoneWrapper">
+
+  @if (rectoPreview) {
+    <div class="preview">
+      <img [src]="rectoPreview" />
+    </div>
+  }
+
+  @if (versoPreview) {
+    <div class="preview">
+      <img [src]="versoPreview" />
+    </div>
+  }
+
+  </div>
+
+</div>
+
+<button (click)="upload()" class="btn">
+  Scan CIN
+</button>
+
+<!-- RESULT -->
+<div class="cin-card">
+
+  <h2>Informations CIN</h2>
+
+  <table>
+
+    <tr>
+      <th>Nom</th>
+      @if (isCorrecting) {
+        <input [(ngModel)]="dragDropService.cin().name" type="text" name="" id="">
+      }
+      @else {
+        <td>{{ dragDropService.cin().name }}</td>
+      }
+    </tr>
+
+    <tr>
+      <th>Prénom</th>
+      @if (isCorrecting) {
+        <input [(ngModel)]="dragDropService.cin().lastName" type="text" name="" id="">
+      }
+      @else {
+        <td>{{ dragDropService.cin().lastName }}</td>
+      }
+    </tr>
+
+    <tr>
+      <th>CIN</th>
+      @if (isCorrecting) {
+        <input [(ngModel)]="dragDropService.cin().cin" type="text" name="" id="">
+      }
+      @else {
+        <td>{{ dragDropService.cin().cin }}</td>
+      }
+    </tr>
+
+    <tr>
+      <th>Date expiration</th>
+      @if (isCorrecting) {
+        <input [(ngModel)]="dragDropService.cin().expiryDate" type="text" name="" id="">
+      }
+      @else {
+        <td>{{ dragDropService.cin().expiryDate }}</td>
+      }
+    </tr>
+
+    <tr>
+      <th>Adresse</th>
+      @if (isCorrecting) {
+        <input [(ngModel)]="dragDropService.cin().address" type="text" name="" id="">
+      }
+      @else {
+        <td>{{ dragDropService.cin().address }}</td>
+      }
+    </tr>
+
+    <tr>
+      <th>Sexe</th>
+      @if (isCorrecting) {
+        <input [(ngModel)]="dragDropService.cin().sex" type="text" name="" id="">
+      }
+      @else {
+        <td>{{ dragDropService.cin().sex }}</td>
+      }
+    </tr>
+
+    <tr>
+      <th>Etat Civil</th>
+      @if (isCorrecting) {
+        <input [(ngModel)]="dragDropService.cin().etatCivilNumber" type="text" name="" id="">
+      }
+      @else {
+        <td>{{ dragDropService.cin().etatCivilNumber }}</td>
+      }
+      
+    </tr>
+
+  </table>
+
+  @if (dragDropService.cin().name && dragDropService.cin().cin) {
+    <div class="bottomButtons">
+    <button (click)="correctData()" class="b1">Correction des donnees</button>
+    <button (click)="saveData()" class="b2">Sauvgarder</button>
+  </div>
+  }
+</div>
